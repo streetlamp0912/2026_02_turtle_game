@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+</head>
+<body>
+  <div id="board"></div>
+
+  <!-- Skulpt-->
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/skulpt@1.2.0/dist/skulpt-stdlib.js"></script>
+
+  <script>
+    fetch("game.py").then(function (r) { return r.text(); }).then(function (code) {
+      Sk.configure({
+        read: function (name) { return Sk.builtinFiles["files"][name]; },
+        __future__: Sk.python3
+      });
+      Sk.TurtleGraphics = { target: "board", width: 620, height: 620 };
+      Sk.misceval.asyncToPromise(function () {
+        return Sk.importMainWithBody("<stdin>", false, code, true);
+      });
+    });
+  </script>
+</body>
+</html>
